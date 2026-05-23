@@ -1,0 +1,47 @@
+Here is a breakdown of the essential Ubuntu terminal commands you need for managing folders, users, and file permissions, along with how to record your work in a GitHub repository.
+
+## 1. Folder Management
+
+| Action                      | Command | Explanation |
+| --- | --- | --- |
+| **Create a folder**         | `mkdir my_folder`                  | Creates a new directory named `my_folder`. |
+| **Create nested folders**   | `mkdir -p parent/child/grandchild` | Creates the entire directory path at once. |
+| **Navigate into a folder**  | `cd my_folder`                     | Changes your current directory. |
+| **List folder contents**   | `ls -la`                            | Lists all files and folders, including hidden ones, with detailed permissions. |
+
+---
+
+## 2. User Management
+
+Managing users requires superuser privileges, so you will need to prefix these commands with `sudo` (you will be prompted for your password).
+
+| Action                        | Command                               | Explanation |
+| --- | --- | --- |
+| **Add a new user**            | `sudo adduser new_user`               | Prompts you to set a password and details for the new account. |
+| **Remove a user**             | `sudo deluser username`               | Deletes the user account but leaves their home directory intact. |
+| **Remove user & home folder** | `sudo deluser --remove-home username` | Deletes the user and completely wipes their personal files/folder. |
+
+---
+
+## 3. Changing File Permissions (`chmod`)
+
+Linux tracks permissions for three types of entities: the **U**ser (owner), the **G**roup, and **O**thers. The basic attributes are **R**ead ($r$), **W**rite ($w$), and e**X**ecute ($x$).
+
+### The Symbolic Method (Easiest to remember)
+
+You use letters and operators like `+` (add) or `-` (remove) to change permissions.
+
+* `chmod u+x script.sh` $\rightarrow$ Adds **execute** permission for the **user** (owner).
+* `chmod g-w document.txt` $\rightarrow$ Removes **write** permission from the **group**.
+* `chmod o+r report.pdf` $\rightarrow$ Adds **read** permission for **others** (everyone else).
+* `chmod a+rwx file.txt` $\rightarrow$ Gives **all** entities read, write, and execute permissions.
+
+### The Absolute / Numeric Method (Fastest)
+
+Permissions are often represented as a three-digit number, where each digit represents a sum of binary values: Read = `4`, Write = `2`, Execute = `1`.
+
+* `chmod 755 script.sh` $\rightarrow$ User gets full access ($4+2+1=7$), Group and Others can read and execute ($4+1=5$).
+* `chmod 644 config.txt` $\rightarrow$ User can read and write ($4+2=6$), everyone else can only read ($4$).
+
+---
+
