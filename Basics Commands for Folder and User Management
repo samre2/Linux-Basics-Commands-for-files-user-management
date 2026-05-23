@@ -43,5 +43,105 @@ Permissions are often represented as a three-digit number, where each digit repr
 * `chmod 755 script.sh` $\rightarrow$ User gets full access ($4+2+1=7$), Group and Others can read and execute ($4+1=5$).
 * `chmod 644 config.txt` $\rightarrow$ User can read and write ($4+2=6$), everyone else can only read ($4$).
 
+To navigate and manage a Linux system efficiently, it helps to visualize how the system organizes itself. Unlike Windows with its `C:` drive, Linux uses a single hierarchical tree structure starting at the root directory (`/`).
+
+When you run terminal commands, you are navigating through or modifying this tree structure. Here are the most essential Linux commands grouped by daily task, along with practical examples.
+
 ---
 
+## 4. File & Directory Navigation
+
+These commands help you move around the directory structure shown above and see what is inside them.
+
+* **`pwd` (Print Working Directory):** Shows exactly where you are currently standing in the file tree.
+```bash
+pwd
+# Output might be: /home/username/project_files
+
+
+*   **`cd` (Change Directory):** Moves you to a different folder.
+  
+    cd /var/log      # Moves to the system logs directory
+    cd ..            # Moves up one level to the parent directory
+    cd ~             # Short cut to jump straight back to your personal home folder
+
+```
+
+* **`ls` (List):** Displays the contents of your current directory.
+```bash
+ls -l            # Lists files in a detailed 'long' format (shows size, owner, permissions)
+ls -lh           # Makes file sizes human-readable (e.g., 2K, 45M instead of raw bytes)
+
+
+
+## 5. File Operations
+Commands for creating, viewing, copying, and deleting files.
+
+*   **`touch`:** Creates a blank text file instantly.
+
+touch notes.txt
+
+```
+
+* **`cat` (Concatenate):** Displays the entire contents of a file on your screen.
+
+cat notes.txt
+
+*   **`head` / `tail`:** Perfect for viewing just parts of a file (especially massive system log files).
+ 
+    head -n 5 system_setup_log.txt  # Views the first 5 lines
+    tail -n 10 system_setup_log.txt # Views the last 10 lines
+
+```
+
+* **`cp` (Copy):** Duplicates a file or folder.
+
+cp notes.txt backup_notes.txt
+cp -r project_files/ backup_project/  # The '-r' flag copies recursively (everything inside the folder)
+
+```
+
+
+
+```
+*   **`mv` (Move / Rename):** Moves a file to a new location or changes its name.
+  
+    mv notes.txt /home/username/Documents/  # Moves the file
+    mv notes.txt updated_notes.txt          # Renames the file
+
+```
+
+* **`rm` (Remove):** Deletes files or directories. **Be careful: Linux doesn't have a recycle bin!**
+
+rm old_file.txt
+rm -rf old_folder/  # Forcefully removes a folder and everything inside it
+---
+
+## 6. Searching & Filtering
+As repositories and files grow, you will need to pinpoint text or specific files quickly.
+
+*   **`grep` (Global Regular Expression Print):** Searches for specific strings of text inside files.
+ 
+    grep "SUCCESS" system_setup_log.txt  # Pulls out every line containing the word SUCCESS
+    grep -i "error" system_setup_log.txt # The '-i' makes the search case-insensitive (finds Error, ERROR, error)
+
+```
+
+* **`find`:** Searches for files or folders based on their name, size, or modification date within the directory tree.
+
+find . -name "*.sh"  # Searches the current folder (.) for any file ending in .sh
+
+---
+
+## 7. System Information & Process Monitoring
+These commands let you peek under the hood to see how your computer's hardware and active software tasks are performing.
+*   **`df -h`:** Shows how much free disk space you have left on your drive partitions in human-readable formats (GB/MB).
+*   **`free -h`:** Displays active RAM usage (how much memory is free vs. used).
+*   **`top` / `htop`:** An interactive process monitor (like the Windows Task Manager) showing active running apps, CPU usage, and memory consumption. Press `q` to exit.
+
+---
+
+## The Power of the Pipe (`|`)
+You can chain these commands together using the "pipe" operator (`|`). It takes the output of the first command and feeds it directly as the input to the next command.
+# Example: List detailed contents of a massive directory, but use grep to only show lines mentioning "qa"
+ls -la | grep "qa"
