@@ -145,3 +145,130 @@ These commands let you peek under the hood to see how your computer's hardware a
 You can chain these commands together using the "pipe" operator (`|`). It takes the output of the first command and feeds it directly as the input to the next command.
 # Example: List detailed contents of a massive directory, but use grep to only show lines mentioning "qa"
 ls -la | grep "qa"
+
+
+It looks like you have a mix of system information gathering, storage management, and a few common typos in your list.
+
+Here is a detailed breakdown of what each of these command lines is trying to do, how they are used, and a few corrections for the commands that won't work as written.
+
+---
+
+## 1. System Information & Monitoring
+
+### `uname -a`
+
+* **What it does:** Prints detailed information about the system's operating system and kernel.
+* **Explanation:** The `-a` flag stands for "all." It will show you the kernel name, network node hostname, kernel release date, kernel version, machine hardware name, and operating system.
+* **Correction:** You wrote `uname _a`. It must be a hyphen (`-`), not an underscore.
+
+### `cat /etc/os-release`
+
+* **What it does:** Displays the specific Linux distribution details (like Ubuntu, Fedora, or Debian).
+* **Explanation:** `cat` reads a file and prints its contents to the screen. The `/etc/os-release` file contains vendor-specific ID data and version numbers for the OS.
+* **Correction:** You wrote `cat /etc/as-release`. The correct file name is `os-release`.
+
+### `cat /etc/passwd`
+
+* **What it does:** Displays a list of all local user accounts on the system.
+* **Explanation:** Historically, this file contained user passwords (now kept securely in `/etc/shadow`). Today, it shows usernames, user IDs (UID), group IDs (GID), home directory paths, and the default login shell for every user and system service.
+
+### `clear`
+
+* **What it does:** Clears your terminal screen.
+* **Explanation:** It doesn't delete any history; it just scrolls the view down so you have a clean slate to type on.
+
+### `uptime`
+
+* **What it does:** Shows how long the system has been running.
+* **Explanation:** It gives you a quick snapshot containing the current time, how long the machine has been powered on, how many users are logged in, and the system load averages for the past 1, 5, and 15 minutes.
+
+### `reboot`
+
+* **What it does:** Restarts the computer/server immediately.
+* **Explanation:** This safely shuts down all running services, flushes data to the disk, and reboots the hardware. (Often requires `sudo` administrative privileges).
+
+---
+
+## 2. Hardware & Resource Inspection
+
+### `lscpu`
+
+* **What it does:** Displays detailed information about the CPU (Processor) architecture.
+* **Explanation:** It gathers info from the system files to show you the number of CPUs, cores, threads, CPU family, model, and CPU caches.
+
+### `free -h`
+
+* **What it does:** Displays the amount of free and used RAM (Memory) on the system.
+* **Explanation:** The `-h` flag stands for **human-readable**, which formats the output into Gigabytes (G) and Megabytes (M) instead of raw bytes, making it much easier to read.
+
+### `lshw`
+
+* **What it does:** Lists a massive, detailed summary of all hardware configuration on the machine.
+* **Explanation:** Short for "List Hardware." It reports on memory configuration, firmware version, mainboard configuration, CPU version, bus speed, etc. *Tip: It is usually run as `sudo lshw` to get full details.*
+
+### `lsusb`
+
+* **What it does:** Lists all USB controllers and the devices physically plugged into them.
+* **Explanation:** Great for troubleshooting if a USB mouse, keyboard, or external hard drive is actually being detected by the motherboard.
+
+### `lspci`
+
+* **What it does:** Lists all PCI devices.
+* **Explanation:** Shows everything connected to your PCI slots—such as graphics cards (GPU), network cards (Wi-Fi/Ethernet), and NVMe storage drives.
+
+---
+
+## 3. Storage & Partition Management
+
+### `df -h`
+
+* **What it does:** Displays free and used disk space on all currently mounted filesystems.
+* **Explanation:** Short for "Disk Free". The `-h` (human-readable) flag formats the storage space into GB and MB. It tells you how full your hard drives actually are.
+
+### `lsblk`
+
+* **What it does:** Lists all block devices (hard drives, SSDs, USB sticks) in a visual, tree-like format.
+* **Explanation:** Short for "List Block Devices". It shows you the raw drive (e.g., `sdb`) and how it is carved up into partitions (e.g., `sdb1`).
+
+### `sudo fdisk /dev/sdb`
+
+* **What it does:** Opens the partition table manipulator for the second hard drive (`sdb`).
+* **Explanation:** `fdisk` is a text-based utility used for creating, deleting, and resizing partitions on a hard drive. `sudo` is required because altering partition tables requires root administrative privileges.
+
+### `sudo mkfs.ext4 /dev/sdb1`
+
+* **What it does:** Formats a partition with the modern Linux `ext4` filesystem.
+* **Explanation:** Short for "Make Filesystem". This wipes any existing data on the `/dev/sdb1` partition and prepares it so Linux can write files to it.
+* **Correction:** You wrote `mksf.ext4` and `sub1`. The correct command utility is `mkfs.ext4` and the drive target should be `sdb1` (or whichever partition you made).
+
+---
+
+## 4. Directory Navigation & Mounting
+
+### `cd /mnt/`
+
+* **What it does:** Changes your current working directory to the `/mnt/` folder.
+* **Explanation:** `/mnt/` is the standard Linux directory used for temporarily mounting external storage devices.
+* **Correction:** You wrote `ed/mnt/`. The command to change directories is `cd`.
+
+### `ls`
+
+* **What it does:** Lists the files and folders inside your current directory.
+* **Explanation:** Short for "List". It just shows you what is inside the folder you are currently looking at.
+
+### `sudo mkdir add_storage`
+
+* **What it does:** Creates a new folder named `add_storage`.
+* **Explanation:** Short for "Make Directory". If you run this right after `cd /mnt/`, it will create a folder at `/mnt/add_storage`, which you will use as a "hook" to attach your hard drive.
+
+### `sudo mount /dev/sdb1 /mnt/add_storage`
+
+* **What it does:** Attaches (mounts) the formatted partition (`sdb1`) to the folder you just made.
+* **Explanation:** In Linux, hard drives don't get assigned letters like `D:` or `E:`. Instead, you attach them to an existing folder. After running this command, anything you save inside `/mnt/add_storage` is actually being saved onto that second hard drive.
+* **Correction:** You missed a space between the device and the folder. It must be `mount [device] [target_folder]`.
+
+### `sudo umount /mnt/add_storage`
+
+* **What it does:** Safely unmounts (detaches) the storage drive from the system.
+* **Explanation:** Short for "Unmount" (note there is no 'n' after the 'u'). This ensures all pending data is written to the disk before you safely disconnect or unplug the drive.
+* **Correction:** You typed `add.storage` with a dot. It needs to match the exact folder name you created (`add_storage`).
